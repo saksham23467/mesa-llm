@@ -118,6 +118,12 @@ def propose_trade(
     if not isinstance(other_agent, Trader):
         return f"agent {other_agent_id} is not a valid trader."
 
+    neighborhood = agent.model.grid.get_neighborhood(
+        agent.pos, moore=True, include_center=True, radius=1
+    )
+    if other_agent.pos not in neighborhood:
+        return f"agent {other_agent_id} is not a neighbor of agent {agent.unique_id}."
+
     # Simple trade acceptance logic for demonstration
     if sugar_amount <= 0 or spice_amount <= 0:
         return "sugar_amount and spice_amount must be positive."
